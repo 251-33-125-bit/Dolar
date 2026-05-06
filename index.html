@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      text-align: center;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes { background: #28a745; color: white; }
+    .no { background: #dc3545; color: white; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="step1">
+  <h2>Do you like me? 💖</h2>
+  <button class="yes" onclick="next('step2')">Yes</button>
+  <button class="no" onclick="noClick()">No</button>
+</div>
+
+<div class="box hidden" id="step2">
+  <h2>Are you sure? 😏</h2>
+  <button class="yes" onclick="next('step3')">Yes</button>
+</div>
+
+<div class="box hidden" id="step3">
+  <h2>Select your birthday 🎂</h2>
+  <button class="yes" onclick="next('step4')">May 03</button>
+</div>
+
+<div class="box hidden" id="step4">
+  <h2>Ready? 💫</h2>
+  <button class="yes" onclick="next('step5')">Yes</button>
+</div>
+
+<div class="box hidden" id="step5">
+  <h1>Happy 🎉</h1>
+  <button class="yes" onclick="next('step6')">Next</button>
+</div>
+
+<div class="box hidden" id="step6">
+  <h1>Birthday 🎂</h1>
+  <button class="yes" onclick="next('step7')">Next</button>
+</div>
+
+<div class="box hidden" id="step7">
+  <h1>Happy Birthday My Dear Sparrow 🕊️❤️</h1>
+</div>
+
+<script>
+  function next(stepId) {
+    document.querySelectorAll('.box').forEach(el => el.classList.add('hidden'));
+    document.getElementById(stepId).classList.remove('hidden');
+  }
+
+  function noClick() {
+    alert("No option is not allowed 😜");
+    next('step2');
+  }
+</script>
+
+</body>
+</html>
